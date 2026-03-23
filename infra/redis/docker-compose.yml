@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  redis:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      # Persist Redis data
+      - redis_data:/data
+    environment:
+      # Redis configuration can be overridden via environment
+      - REDIS_MAXMEMORY=${REDIS_MAXMEMORY:-512mb}
+    networks:
+      - aibee2-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  redis_data:
+
+networks:
+  aibee2-network:
+    driver: bridge

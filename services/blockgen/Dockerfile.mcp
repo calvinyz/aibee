@@ -1,0 +1,10 @@
+FROM aibee2-blockgen-base:latest
+
+# Copy MCP service file
+COPY blockgen_mcp.py .
+
+# Expose port
+EXPOSE 8001
+
+# Run MCP server
+CMD ["python", "blockgen_mcp.py"]

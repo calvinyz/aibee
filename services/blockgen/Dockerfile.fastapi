@@ -1,0 +1,10 @@
+FROM aibee2-blockgen-base:latest
+
+# Copy FastAPI service file
+COPY blockgen_server.py .
+
+# Expose port
+EXPOSE 8000
+
+# Run FastAPI server
+CMD ["python", "-m", "uvicorn", "blockgen_server:app", "--host", "0.0.0.0", "--port", "8000"]

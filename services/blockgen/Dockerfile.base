@@ -1,0 +1,25 @@
+FROM python:3.12-slim
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    postgresql-client \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements and install Python dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy all shared code
+COPY code_to_blocks.py .
+COPY notebook_to_python.py .
+COPY module_to_blocks.py .
+COPY statement_parser.py .
+COPY db_connector.py .
+COPY utils.py .
+
+# Copy any other shared files
+COPY *.py .

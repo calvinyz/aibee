@@ -1,0 +1,207 @@
+# Redis configuration for AIBEE2 application
+# Optimized for caching, session storage, and API response caching
+
+# ============================================================================
+# NETWORK
+# ============================================================================
+
+# Accept connections on all network interfaces
+bind 0.0.0.0
+
+# Default port
+port 6379
+
+# TCP listen() backlog
+tcp-backlog 511
+
+# Close connection after client is idle for N seconds (0 to disable)
+timeout 300
+
+# TCP keepalive
+tcp-keepalive 300
+
+# ============================================================================
+# GENERAL
+# ============================================================================
+
+# Run as daemon (no for Docker)
+daemonize no
+
+# Process ID file
+pidfile /var/run/redis_6379.pid
+
+# Log level: debug, verbose, notice, warning
+loglevel notice
+
+# Log file (empty string = stdout, good for Docker)
+logfile ""
+
+# Number of databases
+databases 16
+
+# ============================================================================
+# SNAPSHOTTING (RDB)
+# ============================================================================
+
+# Save the DB to disk:
+# save <seconds> <changes>
+# Save after 900 seconds if at least 1 key changed
+save 900 1
+# Save after 300 seconds if at least 10 keys changed
+save 300 10
+# Save after 60 seconds if at least 10000 keys changed
+save 60 10000
+
+# Stop accepting writes if RDB snapshots fail
+stop-writes-on-bgsave-error yes
+
+# Compress RDB files
+rdbcompression yes
+
+# Checksum RDB files
+rdbchecksum yes
+
+# RDB filename
+dbfilename dump.rdb
+
+# Working directory (where RDB/AOF files are stored)
+dir /data
+
+# ============================================================================
+# REPLICATION
+# ============================================================================
+
+# Replication settings (uncomment for replica setup)
+# replicaof <masterip> <masterport>
+# masterauth <master-password>
+
+# ============================================================================
+# SECURITY
+# ============================================================================
+
+# Require password for connections (CHANGE IN PRODUCTION)
+# requirepass your_strong_password_here
+
+# Disable dangerous commands in production
+rename-command FLUSHDB ""
+rename-command FLUSHALL ""
+rename-command CONFIG ""
+
+# ============================================================================
+# MEMORY MANAGEMENT
+# ============================================================================
+
+# Maximum memory (e.g., 256mb, 1gb, 2gb)
+# Adjust based on your available RAM
+maxmemory 512mb
+
+# Eviction policy when maxmemory is reached
+# allkeys-lru: Evict any key using LRU algorithm (good for cache)
+# volatile-lru: Evict keys with TTL using LRU (good for sessions)
+# allkeys-lfu: Evict any key using LFU algorithm (Redis 4.0+)
+maxmemory-policy allkeys-lru
+
+# Number of samples for LRU/LFU algorithms (higher = more accurate)
+maxmemory-samples 5
+
+# ============================================================================
+# APPEND ONLY FILE (AOF) - More durable than RDB
+# ============================================================================
+
+# Enable AOF persistence
+appendonly yes
+
+# AOF filename
+appendfilename "appendonly.aof"
+
+# fsync policy: always (slow, safest), everysec (good balance), no (fast, less safe)
+appendfsync everysec
+
+# Don't fsync during rewrite
+no-appendfsync-on-rewrite no
+
+# Auto rewrite AOF when size grows by 100% and is at least 64mb
+auto-aof-rewrite-percentage 100
+auto-aof-rewrite-min-size 64mb
+
+# Load truncated AOF file on startup
+aof-load-truncated yes
+
+# Use RDB-AOF mixed format (faster restart)
+aof-use-rdb-preamble yes
+
+# ============================================================================
+# SLOW LOG
+# ============================================================================
+
+# Log queries slower than N microseconds
+slowlog-log-slower-than 10000
+
+# Keep last N slow queries in memory
+slowlog-max-len 128
+
+# ============================================================================
+# LATENCY MONITORING
+# ============================================================================
+
+# Latency monitoring threshold in milliseconds
+latency-monitor-threshold 100
+
+# ============================================================================
+# EVENT NOTIFICATION
+# ============================================================================
+
+# Enable keyspace notifications (useful for cache invalidation)
+# K: Keyspace events
+# E: Keyevent events
+# g: Generic commands (DEL, EXPIRE, etc)
+# x: Expired events
+# e: Evicted events
+notify-keyspace-events "Kgxe"
+
+# ============================================================================
+# ADVANCED CONFIG
+# ============================================================================
+
+# Hash data structure optimization
+hash-max-ziplist-entries 512
+hash-max-ziplist-value 64
+
+# List data structure optimization
+list-max-ziplist-size -2
+list-compress-depth 0
+
+# Set data structure optimization
+set-max-intset-entries 512
+
+# Sorted set optimization
+zset-max-ziplist-entries 128
+zset-max-ziplist-value 64
+
+# HyperLogLog sparse representation bytes limit
+hll-sparse-max-bytes 3000
+
+# Streams optimization
+stream-node-max-bytes 4096
+stream-node-max-entries 100
+
+# Active rehashing
+activerehashing yes
+
+# Client output buffer limits
+# client-output-buffer-limit <class> <hard limit> <soft limit> <soft seconds>
+client-output-buffer-limit normal 0 0 0
+client-output-buffer-limit replica 256mb 64mb 60
+client-output-buffer-limit pubsub 32mb 8mb 60
+
+# Frequency of Redis tasks (in Hz, 1-500)
+hz 10
+
+# Enable dynamic hz
+dynamic-hz yes
+
+# AOF rewrite incremental fsync
+aof-rewrite-incremental-fsync yes
+
+# RDB save incremental fsync
+rdb-save-incremental-fsync yes

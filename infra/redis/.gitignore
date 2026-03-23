@@ -1,0 +1,29 @@
+# Environment variables
+.env
+
+# Redis data files
+data/
+*.rdb
+*.aof
+
+# Backup files
+backup/
+
+# Logs
+*.log
+
+# Docker volumes
+volumes/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Config files
+*.env.*

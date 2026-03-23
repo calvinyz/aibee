@@ -1,0 +1,20 @@
+services:
+  jupyter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: runner
+    ports:
+      - "8888:8888"
+    volumes:
+      - jupyter_data:/home/jovyan/work
+    restart: unless-stopped
+    environment:
+      - JUPYTER_TOKEN=aibee_jupyter_token
+
+volumes:
+  jupyter_data:
+
+networks:
+  aibee2-network:
+    driver: bridge
